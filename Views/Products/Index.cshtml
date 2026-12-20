@@ -1,0 +1,47 @@
+﻿@model IEnumerable<NorthwindLab.Models.Product>
+@{
+    ViewData["Title"] = "Productos";
+}
+<div class="page-heading"><h1>Productos</h1><a class="btn btn-primary" asp-action="Create">Crear registro</a></div>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(x => x.ProductId)</th>
+                <th>@Html.DisplayNameFor(x => x.ProductName)</th>
+                <th>@Html.DisplayNameFor(x => x.SupplierId)</th>
+                <th>@Html.DisplayNameFor(x => x.CategoryId)</th>
+                <th>@Html.DisplayNameFor(x => x.QuantityPerUnit)</th>
+                <th>@Html.DisplayNameFor(x => x.UnitPrice)</th>
+                <th>@Html.DisplayNameFor(x => x.UnitsInStock)</th>
+                <th>@Html.DisplayNameFor(x => x.UnitsOnOrder)</th>
+                <th>@Html.DisplayNameFor(x => x.ReorderLevel)</th>
+                <th>@Html.DisplayNameFor(x => x.Discontinued)</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(x => item.ProductId)</td>
+                    <td>@Html.DisplayFor(x => item.ProductName)</td>
+                    <td>@(item.Supplier?.CompanyName ?? "—")</td>
+                    <td>@(item.Category?.CategoryName ?? "—")</td>
+                    <td>@Html.DisplayFor(x => item.QuantityPerUnit)</td>
+                    <td>@Html.DisplayFor(x => item.UnitPrice)</td>
+                    <td>@Html.DisplayFor(x => item.UnitsInStock)</td>
+                    <td>@Html.DisplayFor(x => item.UnitsOnOrder)</td>
+                    <td>@Html.DisplayFor(x => item.ReorderLevel)</td>
+                    <td>@Html.DisplayFor(x => item.Discontinued)</td>
+                    <td class="text-nowrap"><a asp-action="Details" asp-route-ProductId="@item.ProductId">Detalles</a> · <a asp-action="Edit" asp-route-ProductId="@item.ProductId">Editar</a> · <a asp-action="Delete" asp-route-ProductId="@item.ProductId">Eliminar</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+@if (!Model.Any())
+{
+    <p>La consulta no devolvió productos.</p>
+}

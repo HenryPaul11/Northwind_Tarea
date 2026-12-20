@@ -1,0 +1,87 @@
+@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Iniciar sesión";
+    ViewData["LoginPage"] = true;
+}
+
+<div class="login-card">
+    <div class="login-brand">
+        <div class="login-brand-name"><span class="brand-mark" aria-hidden="true">N</span> Northwind Lab</div>
+        <div class="login-art" aria-hidden="true">
+            <span class="login-art-tile">N</span>
+        </div>
+        <p>Clientes, productos y pedidos en un solo lugar.</p>
+    </div>
+
+    <section class="login-content" aria-labelledby="login-title">
+        <h1 id="login-title">@ViewData["Title"]</h1>
+        <p class="login-intro">Accede con tu correo electrónico y contraseña.</p>
+
+        <form id="account" method="post" asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">
+            <div asp-validation-summary="ModelOnly" class="login-summary" role="alert"></div>
+
+            <div class="login-field">
+                <label asp-for="Input.Email">Correo electrónico</label>
+                <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-describedby="login-email-error" placeholder="nombre@ejemplo.com" aria-required="true" />
+                <span asp-validation-for="Input.Email" id="login-email-error" class="login-error"></span>
+            </div>
+
+            <div class="login-field">
+                <label asp-for="Input.Password">Contraseña</label>
+                <div class="login-password">
+                    <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-describedby="login-password-error" aria-required="true" />
+                    <button id="toggle-login-password" type="button" class="login-password-toggle" aria-controls="Input_Password" aria-label="Mostrar contraseña" hidden>Mostrar</button>
+                </div>
+                <span asp-validation-for="Input.Password" id="login-password-error" class="login-error"></span>
+            </div>
+
+            <div class="login-options">
+                <label class="login-remember" asp-for="Input.RememberMe">
+                    <input class="form-check-input" asp-for="Input.RememberMe" />
+                    Recordarme
+                </label>
+                <a id="forgot-password" asp-page="./ForgotPassword">¿Olvidaste tu contraseña?</a>
+            </div>
+
+            <button id="login-submit" type="submit" class="btn btn-primary w-100">Iniciar sesión</button>
+        </form>
+
+        @if (Model.ExternalLogins is { Count: > 0 })
+        {
+            <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="login-providers">
+                <p>También puedes iniciar sesión con</p>
+                <div class="login-provider-buttons">
+                    @foreach (var provider in Model.ExternalLogins)
+                    {
+                        <button type="submit" class="btn btn-outline-primary" name="provider" value="@provider.Name">@provider.DisplayName</button>
+                    }
+                </div>
+            </form>
+        }
+
+        <div class="login-links">
+            <p>¿No tienes cuenta? <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Crear cuenta</a></p>
+            <a id="resend-confirmation" asp-page="./ResendEmailConfirmation">Reenviar correo de confirmación</a>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (() => {
+            const password = document.getElementById("Input_Password");
+            const toggle = document.getElementById("toggle-login-password");
+
+            toggle.hidden = false;
+            toggle.addEventListener("click", () => {
+                const showPassword = password.type === "password";
+                password.type = showPassword ? "text" : "password";
+                toggle.textContent = showPassword ? "Ocultar" : "Mostrar";
+                toggle.setAttribute("aria-label", showPassword ? "Ocultar contraseña" : "Mostrar contraseña");
+            });
+        })();
+    </script>
+}

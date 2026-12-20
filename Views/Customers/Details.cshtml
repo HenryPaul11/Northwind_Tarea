@@ -1,0 +1,16 @@
+﻿@model NorthwindLab.Models.Customer
+@{ ViewData["Title"] = "Detalles de Clientes"; }
+<h1>Detalles de Clientes</h1><div asp-validation-summary="All" class="text-danger" role="alert"></div>
+<dl class="row"><dt class="col-sm-4">@Html.DisplayNameFor(x => x.CustomerId)</dt><dd class="col-sm-8">@Html.DisplayFor(x => x.CustomerId)</dd>
+<dt class="col-sm-4">@Html.DisplayNameFor(x => x.CompanyName)</dt><dd class="col-sm-8">@Html.DisplayFor(x => x.CompanyName)</dd>
+<dt class="col-sm-4">@Html.DisplayNameFor(x => x.ContactName)</dt><dd class="col-sm-8">@Html.DisplayFor(x => x.ContactName)</dd>
+<dt class="col-sm-4">@Html.DisplayNameFor(x => x.ContactTitle)</dt><dd class="col-sm-8">@Html.DisplayFor(x => x.ContactTitle)</dd>
+<dt class="col-sm-4">@Html.DisplayNameFor(x => x.Address)</dt><dd class="col-sm-8">@Html.DisplayFor(x => x.Address)</dd>
+<dt class="col-sm-4">@Html.DisplayNameFor(x => x.City)</dt><dd class="col-sm-8">@Html.DisplayFor(x => x.City)</dd>
+<dt class="col-sm-4">@Html.DisplayNameFor(x => x.Region)</dt><dd class="col-sm-8">@Html.DisplayFor(x => x.Region)</dd>
+<dt class="col-sm-4">@Html.DisplayNameFor(x => x.PostalCode)</dt><dd class="col-sm-8">@Html.DisplayFor(x => x.PostalCode)</dd>
+<dt class="col-sm-4">@Html.DisplayNameFor(x => x.Country)</dt><dd class="col-sm-8">@Html.DisplayFor(x => x.Country)</dd>
+<dt class="col-sm-4">@Html.DisplayNameFor(x => x.Phone)</dt><dd class="col-sm-8">@Html.DisplayFor(x => x.Phone)</dd>
+<dt class="col-sm-4">@Html.DisplayNameFor(x => x.Fax)</dt><dd class="col-sm-8">@Html.DisplayFor(x => x.Fax)</dd></dl><a asp-action="Edit" asp-route-CustomerId="@Model.CustomerId" class="btn btn-primary">Editar</a>
+<a class="btn btn-outline-secondary mt-3" asp-action="Index">Volver al listado</a>
+

@@ -1,0 +1,13 @@
+@model NorthwindLab.Models.EmployeeTerritory
+@{ ViewData["Title"] = "Editar asignación"; }
+<h1>Editar asignación de territorio</h1>
+<form asp-action="Edit" method="post">
+<input type="hidden" name="originalEmployeeId" value='@ViewData["OriginalEmployeeId"]' />
+<input type="hidden" name="originalTerritoryId" value='@ViewData["OriginalTerritoryId"]' />
+<div asp-validation-summary="All" class="text-danger"></div>
+<label asp-for="EmployeeId">Empleado</label><select asp-for="EmployeeId" asp-items='@(ViewData["EmployeeId"] as Microsoft.AspNetCore.Mvc.Rendering.SelectList)' class="form-select mb-3"></select>
+<label asp-for="TerritoryId">Territorio</label><select asp-for="TerritoryId" asp-items='@(ViewData["TerritoryId"] as Microsoft.AspNetCore.Mvc.Rendering.SelectList)' class="form-select mb-3"></select>
+<button class="btn btn-primary">Guardar</button> <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
+

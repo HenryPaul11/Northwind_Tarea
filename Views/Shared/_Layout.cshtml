@@ -1,0 +1,60 @@
+﻿@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var isLoginPage = ViewData["LoginPage"] is true;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Northwind Lab</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+    <header class="app-header">
+        <nav class="navbar navbar-expand-md navbar-dark">
+            <div class="container-fluid shell">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index"><span class="brand-mark" aria-hidden="true">N</span> Northwind <span class="brand-light">Lab</span></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false" aria-label="Abrir navegación"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="main-navigation">
+                    <ul class="navbar-nav ms-auto gap-md-2">
+                        <li class="nav-item"><a class="nav-link @(controller == "Home" && action == "Index" ? "active" : "")" aria-current="@(controller == "Home" && action == "Index" ? "page" : null)" asp-controller="Home" asp-action="Index">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link @(controller == "Customers" ? "active" : "")" aria-current="@(controller == "Customers" ? "page" : null)" asp-controller="Customers" asp-action="Index">Clientes</a></li>
+                        <li class="nav-item"><a class="nav-link @(controller == "Products" ? "active" : "")" aria-current="@(controller == "Products" ? "page" : null)" asp-controller="Products" asp-action="Index">Productos</a></li>
+                    <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Todos los módulos</a><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" asp-controller="Categories" asp-action="Index">Categorías</a></li>
+<li><a class="dropdown-item" asp-controller="Customers" asp-action="Index">Clientes</a></li>
+<li><a class="dropdown-item" asp-controller="Employees" asp-action="Index">Empleados</a></li>
+<li><a class="dropdown-item" asp-controller="Orders" asp-action="Index">Pedidos</a></li>
+<li><a class="dropdown-item" asp-controller="Products" asp-action="Index">Productos</a></li>
+<li><a class="dropdown-item" asp-controller="Regions" asp-action="Index">Regiones</a></li>
+<li><a class="dropdown-item" asp-controller="Shippers" asp-action="Index">Transportistas</a></li>
+<li><a class="dropdown-item" asp-controller="Suppliers" asp-action="Index">Proveedores</a></li>
+<li><a class="dropdown-item" asp-controller="Territories" asp-action="Index">Territorios</a></li>
+<li><a class="dropdown-item" asp-controller="UsStates" asp-action="Index">Estados</a></li>
+<li><a class="dropdown-item" asp-controller="OrderDetails" asp-action="Index">Detalles de pedidos</a></li>
+<li><a class="dropdown-item" asp-controller="EmployeeTerritories" asp-action="Index">Empleados y territorios</a></li></ul></li>@await Html.PartialAsync("_LoginPartial")</ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="shell page-shell@(isLoginPage ? " login-shell" : "")">
+        @if (!isLoginPage)
+        {
+            <div class="workspace-label"><span>ESPACIO DE TRABAJO</span><span>Northwind / @ViewData["Title"]</span></div>
+        }
+        <main id="main-content" class="@(isLoginPage ? "login-main" : "content-panel")" tabindex="-1">@if (TempData["Success"] is string success) { <div class="alert alert-success" role="status">@success</div> } @RenderBody()</main>
+    </div>
+    <footer class="app-footer shell"><span>Northwind Lab <span class="footer-divider">/</span> Gestión integral de Northwind</span><a asp-controller="Home" asp-action="Privacy">Privacidad</a></footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+
+
